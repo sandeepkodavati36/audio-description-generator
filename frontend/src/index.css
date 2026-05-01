@@ -1,0 +1,118 @@
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --text2: #8888aa;
+  --accent: #4f8ef7;
+  --accent2: #7c5cfc;
+  --success: #3ecf8e;
+  --danger: #f87171;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.upload-section, .pipeline-progress, .result-section {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+}
+
+.drop-zone {
+  border: 2px dashed var(--border);
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 20px;
+  transition: border-color 0.3s;
+}
+
+.drop-zone.active {
+  border-color: var(--accent);
+}
+
+select, button {
+  padding: 10px;
+  margin: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: var(--surface2);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background-color: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 0.3s;
+}
+
+.stages {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.stage.completed {
+  background-color: var(--accent);
+}
+
+.stage.current {
+  background-color: var(--surface2);
+}
+
+.stage.pending {
+  background-color: var(--surface);
+}
+
+.descriptions {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.description-block {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}

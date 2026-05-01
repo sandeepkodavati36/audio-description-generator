@@ -1,0 +1,10 @@
+flask
+opencv-python
+transformers
+torch
+deep-translator
+gtts
+ffmpeg-python
+pillow
+requests
+flask-cors
