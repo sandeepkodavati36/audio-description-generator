@@ -4,7 +4,8 @@ import UploadSection from './components/UploadSection'
 import PipelineProgress from './components/PipelineProgress'
 import ResultSection from './components/ResultSection'
 
-const API = 'http://localhost:5000/api'
+const apiOrigin = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const API = `${apiOrigin.startsWith('http') ? apiOrigin : `https://${apiOrigin}`}/api`
 
 function App() {
   const [jobId, setJobId] = useState(null)

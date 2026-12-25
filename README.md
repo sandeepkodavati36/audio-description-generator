@@ -35,6 +35,25 @@ npm run dev
 
 Open https://bright-parts-bet-qd7w.loca.lt/ in your browser.
 
+## Public demo on Render
+
+The repository can remain private; Render deploys it from your GitHub account, while the
+deployed frontend gets its own public URL. To publish the app:
+
+1. Push the project, including `render.yaml`, to GitHub.
+2. In Render, create a **Blueprint** and connect this repository.
+3. Review the services and confirm the backend's `1c-2g` compute plan before applying.
+   Render currently lists this plan at $25/month; check the dashboard for the current price.
+4. Wait for both services to finish deploying, then open the frontend's `onrender.com` URL.
+   The first backend start downloads the BLIP model and may take a while.
+5. Test the API at `<backend-url>/api/health`.
+
+The 2 GB backend may still run out of memory during model loading or video processing. If
+that happens, increase its memory plan in Render. Uploaded files and job state are stored
+on the service's temporary filesystem/in memory, so they can be lost when the service
+restarts. The API is public and currently has no authentication or usage limits; use it
+only as a demo until access controls and upload limits are added.
+
 ## Usage
 
 1. Upload a video file via the drag-and-drop interface.

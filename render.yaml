@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: audio-description-api
+    runtime: docker
+    plan: 1c-2g
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 300
+
+  - type: web
+    name: audio-description-frontend
+    runtime: static
+    region: singapore
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: audio-description-api
+          property: host
