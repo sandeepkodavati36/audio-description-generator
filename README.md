@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Open https://bright-parts-bet-qd7w.loca.lt/ in your browser.
+Open http://localhost:5173 in your browser.
 
 ## Public demo on Render
 
